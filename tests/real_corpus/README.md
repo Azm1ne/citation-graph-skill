@@ -11,4 +11,4 @@ python tests/real_corpus/audit.py /tmp/real                    # suspect merges 
 `gt.py` hits are candidates; each was checked by hand against the evidence string (55 true links;
 Swin->ViT is missed by gt.py because the PDF prints "16×16"). `decisions.json` holds the 22 model
 decisions from the worked run; copy it to `/tmp/real/citegraph-out/` to reproduce that state.
-Results as of 2026-12-01 are in the main README and in LAB_NOTEBOOK.md.
+Results as of 2026-12-01 are in the main README.
