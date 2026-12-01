@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: build-graph-from-pdf-folder
+expected_outcome: |
+  A citation graph of the folder built from the reference lists. The three papers cite each other
+  in every direction and the book cites the Graph Neural Networks paper. One external work cited in
+  IEEE, APA and Vancouver styles is a single node; a look-alike "reply" paper stays separate. The duplicate
+  copy of the Smith PDF is recognised, the scanned PDF and the .txt file are reported, and an HTML graph
+  is produced.
+context:
+  scaffold_script: place-files.sh

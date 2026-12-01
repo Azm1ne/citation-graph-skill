@@ -1,0 +1,163 @@
+{
+ "decisions": [
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "Parikh et al. 2016: one citation truncates the title \"A decomposable attention model for natural language inference\"",
+   "a": "0a9bff1be357:51380c1322fb",
+   "b": "5692a5514787:976f1b3c87de"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "Xie et al. 2019 UDA: arXiv v1 title vs later title, same authors and year",
+   "a": "51ebaf21e4cd:1cb06047821f",
+   "b": "97fd272f1fdf:b320259e74a0"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "SQuAD (Rajpurkar 2016); the + sign is mis-encoded as a thorn in one PDF",
+   "a": "51ebaf21e4cd:b647baae0a58",
+   "b": "ca36358bf3bb:f22ae44a1f6e"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "Iyer et al. First Quora dataset release: Question pairs; one entry has a scrambled line order",
+   "a": "76a3872d2447:1166b0add9e3",
+   "b": "d631c30f3f41:9d0cd43fc304"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "Parkhi et al. Cats and dogs, CVPR 2012, same authors",
+   "a": "8ce7b83971a1:83b5309a0c6b",
+   "b": "af6b1bd620f8:dc82d7324222"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "ViT lists Axial-DeepLab twice (arXiv and ECCV versions); one work by design",
+   "a": "8ce7b83971a1:a6057ebede13",
+   "b": "8ce7b83971a1:c2a603e7893f"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "GPT-3 lists Ziegler et al. 2019 twice (ZSW+19a/b), identical title and authors",
+   "a": "97fd272f1fdf:8ef5f0bb45af",
+   "b": "97fd272f1fdf:f11dcdf2a4e2"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "Loshchilov and Hutter: arXiv 2017 preprint and ICLR 2019 version of the same paper",
+   "a": "97fd272f1fdf:b55091e81e09",
+   "b": "dfdc7631fe2a:e5d5a106ca62"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "He et al. Mask R-CNN, ICCV 2017, same authors",
+   "a": "af6b1bd620f8:8cd9f036a463",
+   "b": "dfdc7631fe2a:315b2c9b949a"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "Levesque 2011 Winograd schema challenge vs Rahman and Ng 2012 paper on it",
+   "a": "5692a5514787:9210e7442fc2",
+   "b": "ad07e47cedf4:f04db55cd03e"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "third vs first PASCAL RTE challenge",
+   "a": "6219a802dca3:451ff78a8de3",
+   "b": "76a3872d2447:dc089ee75094"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "second vs first PASCAL RTE challenge",
+   "a": "76a3872d2447:a50351439dcf",
+   "b": "97fd272f1fdf:4244d723ad7c"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "Aharoni et al. 2019 vs Arivazhagan et al. 2019: different papers on multilingual NMT",
+   "a": "97fd272f1fdf:317c3e9dbf83",
+   "b": "ad07e47cedf4:7f6f7444b663"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "Ruder 2019 NAACL tutorial vs Ruder 2019 PhD thesis",
+   "a": "ad07e47cedf4:1f325e4f9638",
+   "b": "ad07e47cedf4:4491ff940482"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "WMT findings of two different years with different author lists",
+   "a": "ad07e47cedf4:b2df047b70ab",
+   "b": "ad07e47cedf4:c2d8fef44647"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "the folder file is the Supplementary Information; the entry cites the main Nature paper",
+   "a": "c9872c1e058d:6db1a976c9bd",
+   "b": "doc:c9872c1e058d"
+  },
+  {
+   "kind": "identity",
+   "by": "model",
+   "reason": "read from the scanned first page",
+   "doc": "doc:bf5677131819",
+   "fields": {
+    "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+    "first_author": "Abbott",
+    "year": 2016,
+    "doi": "10.1103/PhysRevLett.116.061102"
+   }
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "SQuAD (Rajpurkar et al. 2016), arXiv vs EMNLP citation of the same paper",
+   "a": "51ebaf21e4cd:b647baae0a58",
+   "b": "5692a5514787:6d71ab4e189b"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "third vs first PASCAL RTE challenge",
+   "a": "6219a802dca3:451ff78a8de3",
+   "b": "97fd272f1fdf:4244d723ad7c"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "Levesque 2011 Winograd schema challenge vs Rahman and Ng 2012",
+   "a": "76a3872d2447:573f07c42cee",
+   "b": "ad07e47cedf4:f04db55cd03e"
+  },
+  {
+   "kind": "different",
+   "by": "model",
+   "reason": "second vs first PASCAL RTE challenge",
+   "a": "76a3872d2447:a50351439dcf",
+   "b": "ad07e47cedf4:f000e85893f5"
+  },
+  {
+   "kind": "same",
+   "by": "model",
+   "reason": "SQuAD (Rajpurkar et al. 2016); \"100, 000+\" is a spacing variant",
+   "a": "51ebaf21e4cd:b647baae0a58",
+   "b": "6219a802dca3:728bdb10d09e"
+  }
+ ]
+}

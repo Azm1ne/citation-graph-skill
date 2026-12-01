@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: which-papers-cite-each-other
+expected_outcome: |
+  The answer lists the citations among the folder's documents, including the workshop paper's citation
+  of the Graph Neural Networks paper even though that reference truncates the title. The duplicate Smith
+  PDF is reported, the Graph Neural Networks paper is named among the most cited works, and the "reply"
+  paper is not confused with the original record-linkage paper.
+context:
+  scaffold_script: place-files.sh
