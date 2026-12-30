@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Works with any agent that reads `SKILL.md`: install paths and wording no longer assume Claude Code.
+- `SKILL.md` commands use a shell function, so they also work in zsh and when paths contain spaces.
+
 ## 0.1.0 (2026-12-01)
 
 First release.

@@ -2,10 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11.5–3.14](https://img.shields.io/badge/python-3.11.5%E2%80%933.14-blue.svg)](pyproject.toml)
-[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757.svg)](SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skills-SKILL.md-5b6ee1.svg)](https://agentskills.io/specification)
 
-A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill that turns a folder of research PDFs
-into a **citation graph built only from their reference lists**. Each unique work becomes one node,
+An [agent skill](https://agentskills.io/specification) that turns a folder of research PDFs into a
+**citation graph built only from their reference lists**. It works with any coding agent that reads
+`SKILL.md` and can run shell commands, or from the command line with no agent. Each unique work becomes one node,
 including works you don't have a copy of. Each citation becomes one directed edge. The same paper cited
 in IEEE, APA, Vancouver or physics style ends up as one node. Look-alikes stay apart because explicit
 rules handle them: Part I vs Part II, a reply vs the original, a preprint server's duplicate listing.
@@ -44,8 +45,8 @@ right) stand apart because nothing else in the folder cites them.*
   - A preprint and its published version become one node.
 - **Matches citations to your files**, even when a file is named `x9f2.pdf` or `copy of smith.pdf`.
   Identical files are detected by hash and treated as one document.
-- **Never guesses when unsure.** Anything ambiguous goes to a review queue with its evidence. Claude (or
-  you) decides each item, and decisions are saved and replayed on every build.
+- **Never guesses when unsure.** Anything ambiguous goes to a review queue with its evidence. Your agent
+  (or you) decides each item, and decisions are saved and replayed on every build.
 - **Accounts for every reference entry.** Each entry is resolved, waiting in review, or listed as
   unparseable with its raw text. The build aborts rather than write a graph that fails its internal checks.
 - **Deterministic.** Rebuilding, adding files to the folder, or re-applying decisions gives the same
@@ -58,11 +59,19 @@ right) stand apart because nothing else in the folder cites them.*
 
 ### 1. Install the skill
 
+Clone it into the folder your agent reads skills from. Keep the folder name `citegraph`.
+
+| Agent | All projects | One project |
+|---|---|---|
+| Codex, GitHub Copilot, Gemini CLI, OpenCode | `~/.agents/skills/citegraph` | `.agents/skills/citegraph` |
+| Claude Code | `~/.claude/skills/citegraph` | `.claude/skills/citegraph` |
+
 ```bash
-git clone https://github.com/Azm1ne/citation-graph-skill.git ~/.claude/skills/citegraph
+git clone https://github.com/Azm1ne/citation-graph-skill.git ~/.agents/skills/citegraph
 ```
 
-Claude Code finds skills in `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+For any other agent, use its own skills folder, or clone the repository anywhere and tell the agent to
+follow its `SKILL.md`.
 
 ### 2. Requirements
 
@@ -77,7 +86,7 @@ Python dependencies: [PyMuPDF](https://pymupdf.readthedocs.io/), [rapidfuzz](htt
 
 ### 3. Ask for it
 
-In Claude Code, describe what you want in your own words:
+Describe what you want in your own words:
 
 > build a citation graph of the PDFs in ./papers
 
@@ -85,7 +94,7 @@ In Claude Code, describe what you want in your own words:
 
 > dedupe the references across my reading folder and match them to the files I have
 
-Claude builds the graph, works through the review queue, and reports what it found, including anything
+The agent builds the graph, works through the review queue, and reports what it found, including anything
 it left undecided.
 
 ## A small worked example
@@ -137,7 +146,7 @@ flowchart LR
     R -- decisions.json --> F
 ```
 
-The scripts do all the bulk work deterministically. Claude only handles what needs judgment: the review
+The scripts do all the bulk work deterministically. The agent only handles what needs judgment: the review
 queue, and reporting honestly. The matching rules favour precision:
 
 - Two different DOIs or arXiv IDs never merge (preprint-server DOIs excepted).
@@ -155,7 +164,7 @@ Full details: [pipeline](references/pipeline.md), [review guide](references/revi
 
 ## Command-line use
 
-The scripts also work without Claude:
+The scripts also work without an agent:
 
 ```bash
 python scripts/citegraph.py build papers/                 # writes papers/citegraph-out/
@@ -240,7 +249,7 @@ fewer tokens (one run each).
 
 ## Privacy
 
-Everything runs locally. No PDF text, reference or file name leaves your machine. The only exception is
+Everything runs locally. The scripts send no PDF text, reference or file name anywhere. The only exception is
 `--online`, which is off by default: it sends each folder document's DOI or arXiv ID to Crossref or
 arXiv to confirm its identity. The graph viewer loads its JavaScript library from a CDN when you open it.
 
@@ -255,14 +264,14 @@ To reproduce the real-corpus evaluation (about 140 MB of downloads), see
 [`tests/real_corpus/README.md`](tests/real_corpus/README.md).
 
 ```text
-SKILL.md              instructions Claude follows (workflow, review, reporting)
+SKILL.md              instructions the agent follows (workflow, review, reporting)
 scripts/
   citegraph.py        CLI: build, decide, label; file discovery and build checks
   pdftext.py          PDF extraction, reading order, reference sections, document identity
   refparse.py         parsing one reference entry
   resolve.py          matching, no-merge rules, clustering, decisions
   export.py           graph.json / html / graphml, report, ledgers, review queue
-references/           design and format documentation (loaded by Claude on demand)
+references/           design and format documentation (loaded by the agent on demand)
 tests/                unit, synthetic end-to-end and real-corpus checks
 evals/                skill-creator eval cases
 examples/synthetic/   complete output for a small awkward folder

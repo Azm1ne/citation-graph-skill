@@ -17,18 +17,21 @@ unparseable with its raw text).
 
 ```bash
 SKILL_DIR="<absolute path of the folder holding this SKILL.md>"
-CG="uv run --no-project --quiet --with-requirements $SKILL_DIR/requirements.txt python $SKILL_DIR/scripts/citegraph.py"
+cg() { uv run --no-project --quiet --with-requirements "$SKILL_DIR/requirements.txt" python "$SKILL_DIR/scripts/citegraph.py" "$@"; }
 ```
 
-Without `uv`: `python3 -m venv .cgenv && .cgenv/bin/pip install -r $SKILL_DIR/requirements.txt`, then
-`CG=".cgenv/bin/python $SKILL_DIR/scripts/citegraph.py"`. Python 3.11.5–3.14 (graphify's range).
+If your shell tool starts a fresh shell for each command, put these two lines at the start of every command
+that uses `cg`. Paths like `references/review-guide.md` below are relative to `SKILL_DIR`.
+
+Without `uv`: `python3 -m venv .cgenv && .cgenv/bin/pip install -r "$SKILL_DIR/requirements.txt"`, then
+`cg() { .cgenv/bin/python "$SKILL_DIR/scripts/citegraph.py" "$@"; }`. Python 3.11.5–3.14 (graphify's range).
 
 ## Workflow
 
 ### 1. Build
 
 ```bash
-$CG build "<folder>"
+cg build "<folder>"
 ```
 
 It prints a four-line summary. Outputs go to `<folder>/citegraph-out/`. Re-running is cheap: PDF
@@ -46,7 +49,7 @@ Read `citegraph-out/review_queue.md`, then `references/review-guide.md`, which s
 kind of item. Record decisions in batches (about 30 per call):
 
 ```bash
-$CG decide "<folder>" --json '[{"kind":"same","a":"<key>","b":"<key>","by":"model","reason":"same title, authors and year; one cites the arXiv version"}]'
+cg decide "<folder>" --json '[{"kind":"same","a":"<key>","b":"<key>","by":"model","reason":"same title, authors and year; one cites the arXiv version"}]'
 ```
 
 Then run `build` again (seconds), and repeat until only the items you deliberately left are open. An item
@@ -69,7 +72,7 @@ Communities start out named after their most-cited member. To give them better n
 `citegraph-out/communities.json` and the labels of each community's members in `graph.json`, then:
 
 ```bash
-$CG label "<folder>" --json '{"0": "Pretrained language models", "1": "Image classification"}'
+cg label "<folder>" --json '{"0": "Pretrained language models", "1": "Image classification"}'
 ```
 
 This saves the names and rebuilds.
