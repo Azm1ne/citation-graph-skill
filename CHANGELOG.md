@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-31)
 
 - Works with any agent that reads `SKILL.md`: install paths and wording no longer assume Claude Code.
 - `SKILL.md` commands use a shell function, so they also work in zsh and when paths contain spaces.
+- `SKILL.md` says that citations are under `links` in `graph.json`.
 
 ## 0.1.0 (2026-12-01)
 

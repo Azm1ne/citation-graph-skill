@@ -99,7 +99,7 @@ and why. Name any file that could not be read (encrypted, scanned, footnote-only
 
 | File | What it is |
 |---|---|
-| `graph.json` | Every work (`in_corpus` true for folder documents) and every citation, in graphify's format |
+| `graph.json` | Every work (`in_corpus` true for folder documents) and every citation, in graphify's format. Works are under `nodes`, citations under `links` (not `edges`) |
 | `graph.html` | Interactive graph (graphify viewer); above 5,000 nodes it shows folder documents plus works cited at least twice |
 | `graph.graphml` | For Gephi or yEd |
 | `CITATION_REPORT.md` | Summary, health checks, every folder document, most-cited works, unparseable entries, skipped files |

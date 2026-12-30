@@ -1,6 +1,6 @@
 [project]
 name = "citegraph"
-version = "0.1.0"
+version = "0.2.0"
 description = "Citation graph from the reference lists of a folder of research PDFs (agent skill)"
 readme = "README.md"
 license = "MIT"
